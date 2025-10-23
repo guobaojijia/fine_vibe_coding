@@ -2,6 +2,25 @@ import './MoodCalendar.css';
 import { useState, useEffect } from 'react';
 import dayjs from 'dayjs';
 
+// 预导入所有表情图片，确保 Vite 正确处理资源路径
+import cryShow from '/src/assets/moods-show/cry.png';
+import sadShow from '/src/assets/moods-show/sad.png';
+import angryShow from '/src/assets/moods-show/angry.png';
+import relaxShow from '/src/assets/moods-show/relax.png';
+import pleasureShow from '/src/assets/moods-show/pleasure.png';
+import surpriseShow from '/src/assets/moods-show/surprise.png';
+import happyShow from '/src/assets/moods-show/happy.png';
+import excitedShow from '/src/assets/moods-show/so-happy.png';
+
+import crySelect from '/src/assets/moods-select/cry.png';
+import sadSelect from '/src/assets/moods-select/sad.png';
+import angrySelect from '/src/assets/moods-select/angry.png';
+import relaxSelect from '/src/assets/moods-select/relax.png';
+import pleasureSelect from '/src/assets/moods-select/pleasure.png';
+import surpriseSelect from '/src/assets/moods-select/surprise.png';
+import happySelect from '/src/assets/moods-select/happy.png';
+import excitedSelect from '/src/assets/moods-select/so-happy.png';
+
 function MoodCalendar() {
   const [currentDate, setCurrentDate] = useState(dayjs());
   const [selectedDate, setSelectedDate] = useState(dayjs());
@@ -66,13 +85,29 @@ function MoodCalendar() {
     return moodColors[moodValue] || '#E1ECEE';
   };
 
+  // 表情图片映射
+  const moodImages: Record<string, string> = {
+    '1-show': cryShow,
+    '2-show': sadShow,
+    '3-show': angryShow,
+    '4-show': relaxShow,
+    '5-show': pleasureShow,
+    '6-show': surpriseShow,
+    '7-show': happyShow,
+    '8-show': excitedShow,
+    '1-select': crySelect,
+    '2-select': sadSelect,
+    '3-select': angrySelect,
+    '4-select': relaxSelect,
+    '5-select': pleasureSelect,
+    '6-select': surpriseSelect,
+    '7-select': happySelect,
+    '8-select': excitedSelect,
+  };
+
   const getMoodImage = (moodValue: number, type: 'show' | 'select' = 'show') => {
-    const moodName = moodMap[moodValue]?.name;
-    if (!moodName) return '';
-    
-    const folder = type === 'select' ? 'moods-select' : 'moods-show';
-    const filename = moodName === 'excited' ? 'so-happy' : moodName;
-    return `/src/assets/${folder}/${filename}.png`;
+    const key = `${moodValue}-${type}`;
+    return moodImages[key] || '';
   };
 
   // const handlePrevMonth = () => {
@@ -84,7 +119,9 @@ function MoodCalendar() {
   // };
 
   const handleDateClick = (date: dayjs.Dayjs) => {
-    setSelectedDate(date);
+    // 确保选中的日期是正确的 dayjs 对象
+    const clickedDate = dayjs(date);
+    setSelectedDate(clickedDate);
     setShowMoodModal(true);
     setSelectedMood(null);
   };
@@ -109,8 +146,9 @@ function MoodCalendar() {
   };
 
   const handleToday = () => {
-    setCurrentDate(dayjs());
-    setSelectedDate(dayjs());
+    const today = dayjs();
+    setCurrentDate(today);
+    setSelectedDate(today);
   };
 
   const isToday = (date: dayjs.Dayjs) => {
@@ -257,11 +295,29 @@ function MoodCalendar() {
                   <div className="date-number">
                     {date.date()}
                   </div>
-                  {mood && (
+                  {mood && moodMap[mood] && (
                     <img 
                       src={getMoodImage(mood, 'show')}
-                      alt={moodMap[mood]?.label}
+                      alt={moodMap[mood].label}
                       className="mood-indicator-image"
+                      onError={(e) => {
+                        const target = e.target as HTMLImageElement;
+                        target.style.display = 'none';
+                        const placeholder = document.createElement('div');
+                        placeholder.className = 'mood-placeholder';
+                        placeholder.textContent = moodMap[mood].label;
+                        placeholder.style.backgroundColor = getMoodColor(mood);
+                        placeholder.style.color = 'white';
+                        placeholder.style.borderRadius = '50%';
+                        placeholder.style.width = '24px';
+                        placeholder.style.height = '24px';
+                        placeholder.style.display = 'flex';
+                        placeholder.style.alignItems = 'center';
+                        placeholder.style.justifyContent = 'center';
+                        placeholder.style.fontSize = '10px';
+                        placeholder.style.fontWeight = 'bold';
+                        target.parentNode?.appendChild(placeholder);
+                      }}
                     />
                   )}
                 </div>

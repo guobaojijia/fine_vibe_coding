@@ -183,6 +183,20 @@
   object-fit: cover;
 }
 
+.mood-placeholder {
+  width: 24px;
+  height: 24px;
+  align-self: center;
+  margin-top: auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: bold;
+  color: white;
+}
+
 /* 心情选择弹窗样式 */
 .mood-modal-overlay {
   position: fixed;
