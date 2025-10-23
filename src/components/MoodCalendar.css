@@ -1,4 +1,369 @@
 .mood-calendar {
+  width: 1376px;
+  height: 669px;
+  padding: 24px;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 23px;
+  margin-bottom: 10px;
+}
+
+.month-selector {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.year {
+  font-size: 24px;
+  font-weight: 600;
+  color: #000000;
+  text-align: center;
+}
+
+.month {
+  font-size: 24px;
+  font-weight: 600;
+  color: #000000;
+  text-align: center;
+}
+
+.today-btn {
+  background: #000000;
+  color: #FFFFFF;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 26px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #89A0A4;
+  letter-spacing: 1.4px;
+  font-family: 'PingFang SC', sans-serif;
+}
+
+.mood-chart {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid #FFFFFF;
+  border-radius: 8px;
+  padding: 5px 15px 11px;
+  margin-bottom: 10px;
+}
+
+.chart-title {
+  font-size: 8px;
+  color: #648A91;
+  text-align: right;
+  margin-bottom: 6.89px;
+  font-family: 'Roboto', sans-serif;
+}
+
+.chart-content {
+  display: flex;
+  align-items: center;
+  position: relative;
+  height: 49px;
+}
+
+.chart-line-container {
+  width: 232px;
+  height: 49px;
+  position: relative;
+}
+
+.chart-line {
+  width: 100%;
+  height: 100%;
+}
+
+.grid-lines line {
+  opacity: 0.3;
+}
+
+.date-labels text {
+  dominant-baseline: hanging;
+}
+
+.weekdays {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.weekday {
+  flex: 1;
+  height: 43px;
+  background: #FFFFFF;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #000000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  font-family: 'Poppins', sans-serif;
+}
+
+.calendar-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.week-row {
+  display: flex;
+  gap: 10px;
+}
+
+.date-cell {
+  flex: 1;
+  height: 110px;
+  background: #FFFFFF;
+  border-radius: 8px;
+  border: 1px solid #E1ECEE;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  box-sizing: border-box;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+  font-family: 'Roboto', sans-serif;
+}
+
+.date-cell:hover {
+  background: #F8F9FA;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.date-cell.selected {
+  background: #F0F5F6;
+  border-color: #000000;
+}
+
+.date-cell.today {
+  background: #E8F4FD;
+  border-color: #4FB2FF;
+}
+
+.date-cell.other-month {
+  background: #F8F9FA;
+  color: #BEBEBE;
+}
+
+.date-number {
+  font-size: 16px;
+  font-weight: 400;
+  color: #000000;
+  margin-bottom: auto;
+  text-align: right;
+}
+
+.mood-indicator-image {
+  width: 24px;
+  height: 24px;
+  align-self: center;
+  margin-top: auto;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* 心情选择弹窗样式 */
+.mood-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.mood-modal {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 24px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  animation: modalSlideUp 0.3s ease-out;
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mood-modal h3 {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.mood-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.mood-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #F8F9FA;
+}
+
+.mood-option:hover {
+  background: #E8F4FD;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.mood-option.selected {
+  background: #E8F4FD;
+  border-color: #4FB2FF;
+}
+
+.mood-select-image {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.mood-option span {
+  font-size: 12px;
+  font-weight: 500;
+  color: #000000;
+  font-family: 'Poppins', sans-serif;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.cancel-btn,
+.save-btn {
+  flex: 1;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.2s ease;
+}
+
+.cancel-btn {
+  background: #F8F9FA;
+  color: #000000;
+}
+
+.cancel-btn:hover {
+  background: #E8F4FD;
+}
+
+.save-btn {
+  background: #4FB2FF;
+  color: #FFFFFF;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.save-btn.active {
+  opacity: 1;
+  cursor: pointer;
+}
+
+.save-btn.active:hover {
+  background: #007BFF;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .mood-calendar {
+    width: 100%;
+    height: auto;
+    padding: 16px;
+  }
   
+  .calendar-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .month-selector {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .weekdays {
+    gap: 5px;
+  }
+  
+  .weekday {
+    height: 35px;
+    font-size: 14px;
+  }
+  
+  .date-cell {
+    height: 80px;
+    padding: 12px;
+  }
+  
+  .date-number {
+    font-size: 14px;
+  }
+
+  .mood-modal {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .mood-options {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .mood-select-image {
+    width: 36px;
+    height: 36px;
+  }
 }
 
